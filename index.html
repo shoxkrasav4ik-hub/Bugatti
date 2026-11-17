@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bugatti — tezlik, muhandislik va mukammallik uyg‘unligi.">
+  <title>BUGATTI — Art of Performance</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Loading screen -->
+  <div class="preloader" id="preloader" aria-label="Sahifa yuklanmoqda">
+    <div class="loader-mark"><span></span></div>
+    <p>ENGINEERING THE EXTRAORDINARY</p>
+  </div>
+
+  <!-- Reading progress -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="progress-car">◆</div>
+    <div class="progress-track"><span id="progressBar"></span></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg fixed-top site-nav" id="siteNav">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home" aria-label="Bugatti bosh sahifa">BUGATTI<span>®</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menyuni ochish">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="#home">Bosh sahifa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cars">Modellar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#compare">Taqqoslash</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Biz haqimizda</a></li>
+          <li class="nav-item"><a class="nav-link nav-contact" href="#contact">Bog‘lanish <span>↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-section" id="home">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-grain"></div>
+      <div class="container hero-content">
+        <div class="eyebrow reveal"><span></span> THE ART OF HYPER SPORTS CARS</div>
+        <h1 class="hero-title reveal">BEYOND<br><em>THE</em> LIMIT.</h1>
+        <p class="hero-copy reveal">Tezlik — bu raqam emas. Bu mukammallikka bo‘lgan cheksiz intilish.</p>
+        <a class="btn btn-outline-light hero-btn reveal" href="#cars">Mashinalarni ko‘rish <span>↗</span></a>
+        <div class="hero-index"><span>01</span><i></i> ENGINEERED TO MOVE YOU</div>
+      </div>
+      <div class="hero-side-note">MOLSHEIM · FRANCE</div>
+      <div class="hero-bottom-line"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
+    </section>
+
+    <section class="section-shell cars-section" id="cars">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span></span> OUR COLLECTION</div><h2>ICONIC <em>MODELS</em></h2></div>
+          <p>Har bir detalda muhandislik san’ati.<br>Har bir modelda o‘ziga xos xarakter.</p>
+        </div>
+        <div class="filter-bar reveal" id="carFilters">
+          <button class="filter-btn active" data-filter="all">Barchasi <small>08</small></button>
+          <button class="filter-btn" data-filter="coupe">Kupe</button>
+          <button class="filter-btn" data-filter="roadster">Roadster</button>
+          <button class="filter-btn" data-filter="sedan">Sedan</button>
+          <button class="filter-btn" data-filter="crossover">Krossover</button>
+          <span class="filter-note">COLLECTION / 2026</span>
+        </div>
+        <div class="row g-4" id="carGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="compare-section section-shell" id="compare">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span></span> SIDE BY SIDE</div><h2>MAKE YOUR <em>CHOICE</em></h2></div>
+          <p>Ikki afsonani tanlang va<br>ularning xususiyatlarini solishtiring.</p>
+        </div>
+        <div class="compare-selectors reveal">
+          <div><label for="compareOne">Birinchi model</label><select id="compareOne" class="form-select"></select></div>
+          <div class="compare-symbol">VS</div>
+          <div><label for="compareTwo">Ikkinchi model</label><select id="compareTwo" class="form-select"></select></div>
+        </div>
+        <div class="table-responsive compare-table-wrap reveal">
+          <table class="table compare-table mb-0" id="compareTable">
+            <thead><tr><th>XUSUSIYAT</th><th id="compareNameOne">—</th><th id="compareNameTwo">—</th></tr></thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-shell" id="about">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal">
+            <div class="eyebrow"><span></span> A LEGACY OF EXCELLENCE</div>
+            <h2>NOT JUST A CAR.<br><em>A STATEMENT.</em></h2>
+            <p class="about-copy">Bugatti tarixi — jasorat, innovatsiya va chegaralarni qayta belgilash tarixi. 1909-yilda Ettore Bugatti tomonidan asos solingan brend bugun ham avtomobil olamida noyob muhandislik va dizayn timsoli bo‘lib qolmoqda.</p>
+            <a class="text-link" href="#contact">Biz bilan bog‘laning <span>↗</span></a>
+          </div>
+          <div class="col-lg-6">
+            <div class="stats-grid">
+              <div class="stat-card reveal"><strong class="counter" data-count="1909">0</strong><span>ASOS SOLINGAN YIL</span></div>
+              <div class="stat-card reveal"><strong class="counter" data-count="16">0</strong><span>SILINDRLI MUHANDISLIK</span></div>
+              <div class="stat-card reveal"><strong class="counter" data-count="400" data-suffix="+">0</strong><span>KM/SOAT TEZLIK SALOHIYATI</span></div>
+              <div class="stat-card reveal"><strong class="counter" data-count="100">0</strong><span>FOIZ EHTIROs</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-shell" id="contact">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5 reveal">
+            <div class="eyebrow"><span></span> GET IN TOUCH</div>
+            <h2>LET'S START<br><em>A CONVERSATION.</em></h2>
+            <p class="contact-intro">Sizni qiziqtirgan model haqida batafsil ma’lumot olish uchun bizga yozing.</p>
+            <div class="contact-detail"><small>MANZIL</small><p>Toshkent, O‘zbekiston</p></div>
+            <div class="contact-detail"><small>ALOQA</small><p>+998 90 000 00 00<br>hello@example.uz</p></div>
+            <div class="social-links"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="YouTube">YT</a></div>
+          </div>
+          <div class="col-lg-6 offset-lg-1 reveal">
+            <form id="contactForm" class="contact-form">
+              <div class="mb-4"><label for="contactName">Ismingiz</label><input class="form-control" id="contactName" name="name" placeholder="Ism familiyangiz" required></div>
+              <div class="mb-4"><label for="contactPhone">Telefon raqamingiz</label><input class="form-control" id="contactPhone" name="phone" type="tel" placeholder="+998 __ ___ __ __" required></div>
+              <div class="mb-4"><label for="contactModel">Qaysi model sizni qiziqtiradi?</label><select class="form-select" id="contactModel" name="model" required><option value="">Modelni tanlang</option></select></div>
+              <div class="mb-4"><label for="contactMessage">Xabar (ixtiyoriy)</label><textarea class="form-control" id="contactMessage" rows="3" placeholder="Xabaringiz..."></textarea></div>
+              <button class="btn btn-light submit-btn" type="submit">So‘rov yuborish <span>↗</span></button>
+              <p class="form-note" id="formMessage" role="status">Demo forma: yuborish serverga ulanmagan.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <a class="brand" href="#home">BUGATTI<span>®</span></a>
+      <p>© 2026 BUGATTI CONCEPT. Barcha huquqlar himoyalangan.</p>
+      <a href="#home" class="back-top">YUQORIGA ↑</a>
+    </div>
+  </footer>
+
+  <!-- Model details modal -->
+  <div class="modal fade" id="carModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content detail-modal">
+        <div class="modal-header"><div><div class="eyebrow"><span></span> MODEL DETAILS</div><h3 class="modal-title" id="modalTitle">Model</h3></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Yopish"></button></div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,68 +1,140 @@
-/* =========================================================
-   BUGATTI CONCEPT — interactions, data and visual effects
-   Model ma’lumotlarini carData massivida bemalol o‘zgartiring.
-   Narxlar demo qiymatlar; real diler narxlari emas.
-   ========================================================= */
 
-// Demo katalog. Bugatti modellari kupe/roadster; ayrim nomlar konsept sifatida berilgan.
-// "GM Uzbekistan" Bugatti bilan bog‘liq kompaniya emas — bu sahifa Bugatti konsept katalogidir.
 const carData = [
   {
-    id: "divo", name: "Bugatti Divo", type: "coupe", body: "Kupe",
-    img: "https://www.lus.so/images/vehicles/2020-bugatti-divo-bm0002-01.webp",
-    engine: "8.0L W16", fuel: "22.5 L / 100 km", gearbox: "7 pog‘onali DCT",
-    price: 85000000000, power: "1 500 ot kuchi", speed: "380 km/soat",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "2019",
-    trims: [{name:"Divo standard", price:85000000000},{name:"Divo bespoke",price:93000000000}]
+    id: "divo",
+    name: "Bugatti Divo",
+    type: "coupe",
+    body: "Kupe",
+    img: "images/Divo.jpg",
+    engine: "8.0L W16",
+    fuel: "22.5 L / 100 km",
+    gearbox: "7 pog‘onali DCT",
+    price: 85000000000,
+    power: "1 500 ot kuchi",
+    speed: "380 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "2019",
+    trims: [{name:"Divo standard",price:85000000000}]
   },
   {
-    id: "chiron", name: "Bugatti Chiron", type: "coupe", body: "Kupe",
-    engine: "8.0L W16", fuel: "21.5 L / 100 km", gearbox: "7 pog‘onali DCT",
-    price: 42000000000, power: "1 500 ot kuchi", speed: "420 km/soat",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "2016",
-    trims: [{name:"Chiron",price:42000000000},{name:"Chiron Sport",price:48000000000},{name:"Chiron Pur Sport",price:51000000000}]
+    id: "chiron",
+    name: "Bugatti Chiron",
+    type: "coupe",
+    body: "Kupe",
+    img: "images/Chiron.jpg",
+    engine: "8.0L W16",
+    fuel: "21.5 L / 100 km",
+    gearbox: "7 pog‘onali DCT",
+    price: 42000000000,
+    power: "1 500 ot kuchi",
+    speed: "420 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "2016",
+    trims: [{name:"Chiron",price:42000000000}]
   },
   {
-    id: "mistral", name: "Bugatti Mistral", type: "roadster", body: "Roadster",
-    engine: "8.0L W16", fuel: "22.0 L / 100 km", gearbox: "7 pog‘onali DCT",
-    price: 65000000000, power: "1 600 ot kuchi", speed: "420 km/soat",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "2024",
-    trims: [{name:"Mistral",price:65000000000},{name:"Mistral bespoke",price:72000000000}]
+    id: "mistral",
+    name: "Bugatti Mistral",
+    type: "roadster",
+    body: "Roadster",
+    img: "images/Mistral.jpg",
+    engine: "8.0L W16",
+    fuel: "22.0 L / 100 km",
+    gearbox: "7 pog‘onali DCT",
+    price: 65000000000,
+    power: "1 600 ot kuchi",
+    speed: "420 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "2024",
+    trims: [{name:"Mistral",price:65000000000}]
   },
   {
-    id: "la-noire", name: "La Voiture Noire", type: "coupe", body: "Grand Touring kupe",
-    engine: "8.0L W16", fuel: "22.5 L / 100 km", gearbox: "7 pog‘onali DCT",
-    price: 180000000000, power: "1 500 ot kuchi", speed: "420 km/soat",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "2019",
-    trims: [{name:"One-off commission",price:180000000000}]
+    id: "la-noire",
+    name: "La Voiture Noire",
+    type: "coupe",
+    body: "Grand Touring kupe",
+    img: "images/la-Noire.jpg",
+    engine: "8.0L W16",
+    fuel: "22.5 L / 100 km",
+    gearbox: "7 pog‘onali DCT",
+    price: 180000000000,
+    power: "1 500 ot kuchi",
+    speed: "420 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "2019",
+    trims: [{name:"La Voiture Noire",price:180000000000}]
   },
   {
-    id: "veyron", name: "Bugatti Veyron", type: "coupe", body: "Kupe",
-    engine: "8.0L W16", fuel: "24.0 L / 100 km", gearbox: "7 pog‘onali DSG",
-    price: 28000000000, power: "1 001 ot kuchi", speed: "407 km/soat",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "2005",
-    trims: [{name:"Veyron 16.4",price:28000000000},{name:"Veyron Super Sport",price:35000000000}]
+    id: "veyron",
+    name: "Bugatti Veyron",
+    type: "coupe",
+    body: "Kupe",
+    img: "images/Veyron.jpg",
+    engine: "8.0L W16",
+    fuel: "24.0 L / 100 km",
+    gearbox: "7 pog‘onali DSG",
+    price: 28000000000,
+    power: "1 001 ot kuchi",
+    speed: "407 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "2005",
+    trims: [{name:"Veyron 16.4",price:28000000000}]
   },
   {
-    id: "bolide", name: "Bugatti Bolide", type: "coupe", body: "Trek uchun kupe",
-    engine: "8.0L W16", fuel: "Trek konfiguratsiyasi", gearbox: "7 pog‘onali DCT",
-    price: 70000000000, power: "1 600 ot kuchi", speed: "500 km/soat*",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "2024",
+    id: "bolide",
+    name: "Bugatti Bolide",
+    type: "coupe",
+    body: "Trek uchun kupe",
+    img: "images/Bolide.jpg",
+    engine: "8.0L W16",
+    fuel: "Trek konfiguratsiyasi",
+    gearbox: "7 pog‘onali DCT",
+    price: 70000000000,
+    power: "1 600 ot kuchi",
+    speed: "500 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "2024",
     trims: [{name:"Bolide",price:70000000000}]
   },
   {
-    id: "centodieci", name: "Bugatti Centodieci", type: "coupe", body: "Kupe",
-    engine: "8.0L W16", fuel: "22.5 L / 100 km", gearbox: "7 pog‘onali DCT",
-    price: 95000000000, power: "1 600 ot kuchi", speed: "380 km/soat",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "2022",
+    id: "centodieci",
+    name: "Bugatti Centodieci",
+    type: "coupe",
+    body: "Kupe",
+    img: "images/Centodieci.jpg",
+    engine: "8.0L W16",
+    fuel: "22.5 L / 100 km",
+    gearbox: "7 pog‘onali DCT",
+    price: 95000000000,
+    power: "1 600 ot kuchi",
+    speed: "380 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "2022",
     trims: [{name:"Centodieci",price:95000000000}]
   },
   {
-    id: "eb110", name: "Bugatti EB110", type: "coupe", body: "Kupe",
-    engine: "3.5L V12", fuel: "20.0 L / 100 km", gearbox: "6 pog‘onali mexanik",
-    price: 18000000000, power: "560 ot kuchi", speed: "342 km/soat",
-    drive: "To‘liq uzatma (AWD)", seats: "2", year: "1991",
-    trims: [{name:"EB110 GT",price:18000000000},{name:"EB110 SS",price:23000000000}]
+    id: "eb110",
+    name: "Bugatti EB110",
+    type: "coupe",
+    body: "Kupe",
+    img: "images/EB110.jpg",
+    engine: "3.5L V12",
+    fuel: "20.0 L / 100 km",
+    gearbox: "6 pog‘onali mexanik",
+    price: 18000000000,
+    power: "560 ot kuchi",
+    speed: "342 km/soat",
+    drive: "To‘liq uzatma (AWD)",
+    seats: "2",
+    year: "1991",
+    trims: [{name:"EB110 GT",price:18000000000}]
   }
 ];
 
@@ -71,33 +143,74 @@ const getCar = id => carData.find(car => car.id === id);
 
 function renderCars(list = carData) {
   const $grid = $("#carGrid").empty();
+
   list.forEach((car, index) => {
     const $item = $(`
-      <div class="col-md-6 col-xl-3 car-item reveal" data-type="${car.type}">
+      <div class="col-md-6 col-xl-3 car-item reveal"
+           data-type="${car.type}">
+
         <article class="car-card" data-id="${car.id}">
+
           <div class="car-image">
             <span class="car-number">0${index + 1}</span>
-            <span class="image-placeholder"><img src="" alt="..."></span>
-            <!-- Rasm qo‘shish: .car-image ichiga <img src="images/model.jpg" alt="..."> joylang -->
+
+            <img
+              src="${car.img}"
+              alt="${car.name}"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+
+            <span class="image-placeholder" style="display:none">
+              IMAGE NOT FOUND
+            </span>
           </div>
+
           <div class="car-info">
             <span class="car-category">${car.body}</span>
+
             <h3>${car.name}</h3>
+
             <div class="car-specs">
-              <div><span>DVIGATEL</span><strong>${car.engine}</strong></div>
-              <div><span>YOQILG‘I</span><strong>${car.fuel}</strong></div>
-              <div><span>UZATMА</span><strong>${car.gearbox}</strong></div>
-              <div><span>YIL</span><strong>${car.year}</strong></div>
+              <div>
+                <span>DVIGATEL</span>
+                <strong>${car.engine}</strong>
+              </div>
+
+              <div>
+                <span>YOQILG‘I</span>
+                <strong>${car.fuel}</strong>
+              </div>
+
+              <div>
+                <span>UZATMА</span>
+                <strong>${car.gearbox}</strong>
+              </div>
+
+              <div>
+                <span>YIL</span>
+                <strong>${car.year}</strong>
+              </div>
             </div>
+
             <div class="car-card-bottom">
-              <span class="car-price">${formatUZS(car.price)}</span>
-              <button class="details-btn" data-car="${car.id}">Batafsil ↗</button>
+              <span class="car-price">
+                ${formatUZS(car.price)}
+              </span>
+
+              <button class="details-btn" data-car="${car.id}">
+                Batafsil ↗
+              </button>
             </div>
           </div>
+
         </article>
-      </div>`);
+      </div>
+    `);
+
     $grid.append($item);
   });
+
   observeReveals();
   initTilt();
 }
@@ -132,12 +245,32 @@ function renderComparison() {
 
 function openCarModal(id) {
   const car = getCar(id);
+
   if (!car) return;
+
   $("#modalTitle").text(car.name);
-  const trims = car.trims.map(trim => `<div class="trim-row"><span>${trim.name}</span><strong>${formatUZS(trim.price)}</strong></div>`).join("");
+
+  const trims = car.trims.map(trim => `
+    <div class="trim-row">
+      <span>${trim.name}</span>
+      <strong>${formatUZS(trim.price)}</strong>
+    </div>
+  `).join("");
+
   $("#modalBody").html(`
-    <div class="modal-car-visual">MODEL IMAGE PLACEHOLDER</div>
-    <p class="text-secondary small">Quyidagi ko‘rsatkichlar namuna tariqasida keltirilgan. Aniq komplektatsiya va bozor narxini rasmiy manbadan tekshiring.</p>
+    <div class="modal-car-visual">
+      <img
+        src="${car.img}"
+        alt="${car.name}"
+        style="width:100%;height:100%;object-fit:cover"
+        onerror="this.style.display='none'"
+      >
+    </div>
+
+    <p class="text-secondary small">
+      Quyidagi ko‘rsatkichlar namuna tariqasida keltirilgan.
+    </p>
+
     <div class="detail-specs">
       <div><span>KUZOV</span><strong>${car.body}</strong></div>
       <div><span>DVIGATEL</span><strong>${car.engine}</strong></div>
@@ -149,9 +282,17 @@ function openCarModal(id) {
       <div><span>O‘RINDIQ</span><strong>${car.seats} ta</strong></div>
       <div><span>MODEL YILI</span><strong>${car.year}</strong></div>
     </div>
-    <h5 class="h6 mt-4 mb-3">Komplektatsiyalar</h5><div class="trim-list">${trims}</div>
+
+    <h5 class="h6 mt-4 mb-3">Komplektatsiyalar</h5>
+
+    <div class="trim-list">
+      ${trims}
+    </div>
   `);
-  bootstrap.Modal.getOrCreateInstance(document.getElementById("carModal")).show();
+
+  bootstrap.Modal
+    .getOrCreateInstance(document.getElementById("carModal"))
+    .show();
 }
 
 // jQuery filter tabs
